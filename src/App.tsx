@@ -1,26 +1,60 @@
 import React from 'react';
-import logo from './logo.svg';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './components/Auth/Login';
+import Signup from './components/Auth/Signup';
+import Dashboard from './components/Dashboard/Dashboard';
+import Expenses from './components/Expenses/Expenses';
+import Budgets from './components/Budgets/Budgets';
+import Categories from './components/Categories/Categories';
+import PrivateRoute from './components/Auth/PrivateRoute';
+import Navbar from './components/Common/NavBar';
 import './App.css';
 
-function App() {
+const App: React.FC = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="App">
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route 
+            path="/dashboard" 
+            element={
+              <PrivateRoute>
+                <Dashboard />
+              </PrivateRoute>
+            } 
+          />
+          <Route 
+            path="/expenses" 
+            element={
+              <PrivateRoute>
+                <Expenses />
+              </PrivateRoute>
+            } 
+          />
+          <Route 
+            path="/budgets" 
+            element={
+              <PrivateRoute>
+                <Budgets />
+              </PrivateRoute>
+            } 
+          />
+          <Route 
+            path="/categories" 
+            element={
+              <PrivateRoute>
+                <Categories />
+              </PrivateRoute>
+            } 
+          />
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </div>
+    </Router>
   );
-}
+};
 
 export default App;
